@@ -1,0 +1,127 @@
+networks:
+  minecraft_network:
+    driver: bridge
+
+volumes:
+  redis-data:
+
+services:
+  
+  proxy:
+    build:
+      context: /home/minecraft/proxy
+    container_name: proxy
+    restart: always
+    ports:
+      - "0.0.0.0:25565:25565"
+      - "0.0.0.0:25765:25765"
+    environment:
+      EULA: "TRUE"
+      JAVA_VERSION: "23"
+      FLAGS: "-Xms1G -Xmx1G -XX:+UseG1GC -Dfile.encoding=UTF-8 -XX:+ParallelRefProcEnabled -XX:MaxGCPauseMillis=200 -XX:+UnlockExperimentalVMOptions -XX:+DisableExplicitGC -XX:+AlwaysPreTouch -XX:G1HeapWastePercent=5 -XX:G1MixedGCCountTarget=4 -XX:InitiatingHeapOccupancyPercent=15 -XX:G1MixedGCLiveThresholdPercent=90 -XX:G1RSetUpdatingPauseTimePercent=5 -XX:SurvivorRatio=32 -XX:+PerfDisableSharedMem -XX:MaxTenuringThreshold=1 -XX:G1NewSizePercent=40 -XX:G1MaxNewSizePercent=50 -XX:G1HeapRegionSize=16M -XX:G1ReservePercent=15"
+      JAR_FILE: "server.jar"
+      SERVER_NAME: "proxy"
+    volumes:
+      - /home/minecraft/proxy/server/:/opt/minecraft/server/
+    networks:
+      - minecraft_network
+
+  auth:
+    build:
+      context: /home/minecraft/auth
+    container_name: auth
+    restart: always
+    ports:
+      - "127.0.0.1:25566:25566"
+    environment:
+      EULA: "TRUE"
+      JAVA_VERSION: "17"
+      FLAGS: "-Xms1024M -Xmx1024M -XX:+UseG1GC -Dfile.encoding=UTF-8 -XX:+ParallelRefProcEnabled -XX:MaxGCPauseMillis=200 -XX:+UnlockExperimentalVMOptions -XX:+DisableExplicitGC -XX:+AlwaysPreTouch -XX:G1HeapWastePercent=5 -XX:G1MixedGCCountTarget=4 -XX:InitiatingHeapOccupancyPercent=15 -XX:G1MixedGCLiveThresholdPercent=90 -XX:G1RSetUpdatingPauseTimePercent=5 -XX:SurvivorRatio=32 -XX:+PerfDisableSharedMem -XX:MaxTenuringThreshold=1 -XX:G1NewSizePercent=40 -XX:G1MaxNewSizePercent=50 -XX:G1HeapRegionSize=16M -XX:G1ReservePercent=15"
+      JAR_FILE: "server.jar"
+      SERVER_NAME: "auth"
+    volumes:
+      - /home/minecraft/auth/server/:/opt/minecraft/server/
+    networks:
+      - minecraft_network
+
+  hub:
+    build:
+      context: /home/minecraft/hub
+    container_name: hub
+    restart: always
+    ports:
+      - "127.0.0.1:25567:25567"
+    environment:
+      EULA: "TRUE"
+      JAVA_VERSION: "23"
+      FLAGS: "-Xms1024M -Xmx1024M -XX:+UseG1GC -Dfile.encoding=UTF-8 -XX:+ParallelRefProcEnabled -XX:MaxGCPauseMillis=200 -XX:+UnlockExperimentalVMOptions -XX:+DisableExplicitGC -XX:+AlwaysPreTouch -XX:G1HeapWastePercent=5 -XX:G1MixedGCCountTarget=4 -XX:InitiatingHeapOccupancyPercent=15 -XX:G1MixedGCLiveThresholdPercent=90 -XX:G1RSetUpdatingPauseTimePercent=5 -XX:SurvivorRatio=32 -XX:+PerfDisableSharedMem -XX:MaxTenuringThreshold=1 -XX:G1NewSizePercent=40 -XX:G1MaxNewSizePercent=50 -XX:G1HeapRegionSize=16M -XX:G1ReservePercent=15"
+      JAR_FILE: "server.jar"
+      SERVER_NAME: "hub"
+    volumes:
+      - /home/minecraft/hub/server/:/opt/minecraft/server/
+    networks:
+      - minecraft_network
+
+  dev:
+    build:
+      context: /home/minecraft/dev
+    container_name: dev
+    restart: always
+    ports:
+      - "127.0.0.1:25764:25764"
+    environment:
+      EULA: "TRUE"
+      JAVA_VERSION: "23"
+      FLAGS: "-Xms12G -Xmx12G -XX:+UnlockExperimentalVMOptions -XX:+UseG1GC -Dfile.encoding=UTF-8 -XX:+ParallelRefProcEnabled -XX:MaxGCPauseMillis=200 -XX:+DisableExplicitGC -XX:G1HeapWastePercent=5 -XX:G1MixedGCCountTarget=4 -XX:InitiatingHeapOccupancyPercent=20 -XX:G1MixedGCLiveThresholdPercent=85 -XX:G1RSetUpdatingPauseTimePercent=5 -XX:SurvivorRatio=32 -XX:+PerfDisableSharedMem -XX:G1NewSizePercent=30 -XX:G1MaxNewSizePercent=40 -XX:G1HeapRegionSize=8M -XX:G1ReservePercent=20"
+      JAR_FILE: "server.jar"
+      SERVER_NAME: "dev"
+    volumes:
+      - /home/minecraft/dev/server/:/opt/minecraft/server/
+    networks:
+      - minecraft_network
+
+  grief:
+    build:
+      context: /home/minecraft/grief
+    container_name: grief
+    restart: always
+    ports:
+      - "127.0.0.1:25568:25568"
+    environment:
+      EULA: "TRUE"
+      JAVA_VERSION: "23"
+      FLAGS: "-Xms4G -Xmx4G -XX:+UnlockExperimentalVMOptions -XX:+UseG1GC -Dfile.encoding=UTF-8 -XX:+ParallelRefProcEnabled -XX:MaxGCPauseMillis=200 -XX:+DisableExplicitGC -XX:G1HeapWastePercent=5 -XX:G1MixedGCCountTarget=4 -XX:InitiatingHeapOccupancyPercent=20 -XX:G1MixedGCLiveThresholdPercent=85 -XX:G1RSetUpdatingPauseTimePercent=5 -XX:SurvivorRatio=32 -XX:+PerfDisableSharedMem -XX:G1NewSizePercent=30 -XX:G1MaxNewSizePercent=40 -XX:G1HeapRegionSize=8M -XX:G1ReservePercent=20"
+      JAR_FILE: "server.jar"
+      SERVER_NAME: "grief"
+    volumes:
+      - /home/minecraft/grief/server/plugins:/opt/minecraft/server/plugins
+      - /home/minecraft/grief/server/worlds/world:/opt/minecraft/server/worlds/world
+      - /home/minecraft/grief/server/worlds/world_the_end:/opt/minecraft/server/worlds/world_the_end
+      - /home/minecraft/grief/server/worlds/world_nether:/opt/minecraft/server/worlds/world_nether
+    networks:
+      - minecraft_network
+
+  redis:
+    image: redis:7
+    container_name: redis
+    restart: always
+    mem_limit: 1G
+    networks:
+      - minecraft_network
+    volumes:
+      - redis-data:/data
+
+  database:
+    image: mariadb:12
+    container_name: database
+    restart: always
+    mem_limit: 2G
+    environment:
+      MYSQL_ROOT_PASSWORD: iUi1DY-Sy87rw-8zlVlr
+    volumes:
+      - /home/database/db_data:/var/lib/mysql
+      - /home/database/my.cnf:/etc/mysql/conf.d/my.cnf
+    ports:
+      - "127.0.0.1:3306:3306"
+    networks:
+      - minecraft_network
